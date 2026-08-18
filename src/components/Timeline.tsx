@@ -1,6 +1,6 @@
-import type { CollectionEntry } from "astro:content";
+import type { BlogPost } from "../types/blog";
 
-function Timeline({ posts }: { posts: CollectionEntry<"blog">[] }) {
+function Timeline({ posts }: { posts: BlogPost[] }) {
   let currentYear = 0;
 
   const timeline = posts.map((post) => {
@@ -25,7 +25,7 @@ function Timeline({ posts }: { posts: CollectionEntry<"blog">[] }) {
             <div class="text-sm text-gray-400">
               {getPostMonthAndDay(post.data.pubDate)}
             </div>
-            <a class="text-lg text-gray-300" href={`/posts/${post.slug}`}>
+            <a class="text-lg text-gray-300" href={`/posts/${post.id}`}>
               {post.data.title}
             </a>
           </div>

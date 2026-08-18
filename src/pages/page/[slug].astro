@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
   return pageNumbers.map((page) => ({
     params: {
-      slug: page,
+      slug: page.toString(),
     },
     props: {
       posts: posts.slice(
@@ -33,6 +33,6 @@ const { posts, totalPages } = Astro.props;
     <div class="my-4 flex flex-grow flex-col gap-y-4">
       {posts.map((post) => <PostCard post={post} />)}
     </div>
-    <Paginator currentPage={slug} totalPages={totalPages} route="/page" />
+    <Paginator currentPage={Number(slug)} totalPages={totalPages} route="/page" />
   </div>
 </PageLayout>

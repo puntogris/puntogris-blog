@@ -14,7 +14,7 @@ const { post } = Astro.props;
   {post.data.image && (
     <a
       class="flex max-h-60 min-h-52 w-full xs:w-2/5 shrink-0"
-      href={`/posts/${post.slug}`}
+      href={`/posts/${post.id}`}
     >
       <Image
         src={post.data.image.cover}
@@ -29,7 +29,7 @@ const { post } = Astro.props;
   <div class="flex flex-col justify-between gap-y-3 p-6">
     <a
       class="text-2xl font-semibold text-gray-200"
-      href={`/posts/${post.slug}`}
+      href={`/posts/${post.id}`}
     >
       {post.data.title}
     </a>

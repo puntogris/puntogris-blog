@@ -1,10 +1,10 @@
 import { useEffect, useState } from "preact/hooks";
-import { type CollectionEntry } from "astro:content";
 import Fuse from "fuse.js";
+import type { BlogPost } from "../types/blog";
 
-function Search({ searchList }: { searchList: CollectionEntry<"blog">[] }) {
+function Search({ searchList }: { searchList: BlogPost[] }) {
   const [searchInput, setSearchInput] = useState("");
-  const [results, setResults] = useState<CollectionEntry<"blog">[]>([]);
+  const [results, setResults] = useState<BlogPost[]>([]);
 
   const fuse = new Fuse(searchList, {
     keys: ["data.title", "data.description", "data.tags", "body"],
@@ -55,7 +55,7 @@ function Search({ searchList }: { searchList: CollectionEntry<"blog">[] }) {
               <a
                 class="flex flex-col border-t border-zinc-600 py-3 text-gray-300 duration-300 ease-in-out hover:bg-gray-800 hover:text-gray-200"
                 key={post.id}
-                href={`/posts/${post.slug}`}
+                href={`/posts/${post.id}`}
               >
                 <h2 class="text-lg font-semibold">{post.data.title}</h2>
                 <p class="line-clamp-3">{post.body}</p>

@@ -4,6 +4,14 @@ type PaginatorPros = {
   route: string;
 };
 
+type PageItem = number | "...";
+
+type PaginatorItemProps = {
+  value: PageItem | "<" | ">";
+  href: string;
+  focused: boolean;
+};
+
 function Paginator({ currentPage, totalPages, route }: PaginatorPros) {
   const pagination = generatePageRange(currentPage, totalPages);
 
@@ -34,7 +42,7 @@ function Paginator({ currentPage, totalPages, route }: PaginatorPros) {
   );
 }
 
-function PaginatorItem({ value, href, focused }) {
+function PaginatorItem({ value, href, focused }: PaginatorItemProps) {
   const styles = {
     normal: "text-gray-100 bg-content hover:text-gray-100",
     focused: "text-slate-800 bg-gray-100 hover:text-slate-800",
@@ -56,13 +64,16 @@ function PaginatorItem({ value, href, focused }) {
   }
 }
 
-function generatePageRange(currentPage: number, lastPage: number) {
+function generatePageRange(
+  currentPage: number,
+  lastPage: number
+): PageItem[] {
   const delta = 2;
   const range = Array(lastPage)
     .fill(0)
     .map((_, index) => index + 1);
 
-  return range.reduce((pages, page) => {
+  return range.reduce<PageItem[]>((pages, page) => {
     if (page === 1 || page === lastPage) {
       return [...pages, page];
     }
@@ -76,4 +87,4 @@ function generatePageRange(currentPage: number, lastPage: number) {
   }, []);
 }
 
-export default Paginator
+export default Paginator;
